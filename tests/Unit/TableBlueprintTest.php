@@ -75,6 +75,23 @@ final class TableBlueprintTest
         Assert::same($foreignKey->getUpdateRule(), ForeignKeyInterface::CASCADE);
     }
 
+    public function alteredForeignKeyTakesActionsWithUnderscores(): void
+    {
+        $this->blueprint('users')->addColumn('id', 'primary')->create();
+        $this->blueprint('posts')
+            ->addColumn('id', 'primary')
+            ->addColumn('user_id', 'integer')
+            ->addForeignKey(['user_id'], 'users', ['id'], ['update' => 'CASCADE'])
+            ->create();
+
+        $this->blueprint('posts')
+            ->alterForeignKey(['user_id'], 'users', ['id'], ['update' => 'NO_ACTION'])
+            ->update();
+
+        $foreignKey = $this->db->table('posts')->getSchema()->foreignKey(['user_id']);
+        Assert::same($foreignKey->getUpdateRule(), ForeignKeyInterface::NO_ACTION);
+    }
+
     public function columnCannotBeRenamedToExistingOne(): void
     {
         $this->blueprint('users')

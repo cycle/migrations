@@ -19,7 +19,7 @@ final class Rename extends AbstractOperation
     public function execute(CapsuleInterface $capsule): void
     {
         $schema = $capsule->getSchema($this->getTable());
-        $database = $this->database ?? '[default]';
+        $database = $capsule->getDatabase()->getName();
 
         if (!$schema->exists()) {
             throw new TableException(

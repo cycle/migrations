@@ -45,9 +45,6 @@
       <code><![CDATA[$pair]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
-    <PossiblyUndefinedStringArrayOffset>
-      <code><![CDATA[$options['defaultValue']]]></code>
-    </PossiblyUndefinedStringArrayOffset>
   </file>
   <file src="src/Atomizer/RendererInterface.php">
     <MissingReturnType>
@@ -104,9 +101,6 @@
     </MixedReturnStatement>
   </file>
   <file src="src/FileRepository.php">
-    <ArgumentTypeCoercion>
-      <code><![CDATA[$directory]]></code>
-    </ArgumentTypeCoercion>
     <MissingOverrideAttribute>
       <code><![CDATA[public function getMigrations(): array]]></code>
       <code><![CDATA[public function registerMigration(string $name, string $class, ?string $body = null): string]]></code>
@@ -196,12 +190,6 @@
     <PossiblyUndefinedStringArrayOffset>
       <code><![CDATA[$migrationData['id']]]></code>
     </PossiblyUndefinedStringArrayOffset>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($migrationData)]]></code>
-    </RiskyTruthyFalsyComparison>
-    <TooManyArguments>
-      <code><![CDATA[select]]></code>
-    </TooManyArguments>
     <UndefinedInterfaceMethod>
       <code><![CDATA[select]]></code>
     </UndefinedInterfaceMethod>
@@ -270,30 +258,17 @@
       <code><![CDATA[$this->foreignTable]]></code>
       <code><![CDATA[$this->getTable()]]></code>
     </ArgumentTypeCoercion>
-    <InvalidArgument>
-      <code><![CDATA[\str_replace(
-                '_',
-                ' ',
-                $this->getOption('delete', ForeignKeyInterface::NO_ACTION),
-            )]]></code>
-      <code><![CDATA[\str_replace(
-                '_',
-                ' ',
-                $this->getOption('update', ForeignKeyInterface::NO_ACTION),
-            )]]></code>
-    </InvalidArgument>
     <MissingOverrideAttribute>
       <code><![CDATA[public function execute(CapsuleInterface $capsule): void]]></code>
     </MissingOverrideAttribute>
     <MixedArgument>
       <code><![CDATA[$fk]]></code>
-      <code><![CDATA[$this->getOption('delete', ForeignKeyInterface::NO_ACTION)]]></code>
       <code><![CDATA[$this->getOption('indexCreate', true)]]></code>
       <code><![CDATA[$this->getOption('name')]]></code>
-      <code><![CDATA[$this->getOption('update', ForeignKeyInterface::NO_ACTION)]]></code>
     </MixedArgument>
     <MixedAssignment>
       <code><![CDATA[$fk]]></code>
+      <code><![CDATA[$rule]]></code>
     </MixedAssignment>
   </file>
   <file src="src/Operation/ForeignKey/Alter.php">
@@ -301,28 +276,15 @@
       <code><![CDATA[$this->foreignTable]]></code>
       <code><![CDATA[$this->getTable()]]></code>
     </ArgumentTypeCoercion>
-    <InvalidArgument>
-      <code><![CDATA[\str_replace(
-                '_',
-                ' ',
-                $this->getOption('delete', ForeignKeyInterface::NO_ACTION),
-            )]]></code>
-      <code><![CDATA[\str_replace(
-                '_',
-                ' ',
-                $this->getOption('update', ForeignKeyInterface::NO_ACTION),
-            )]]></code>
-    </InvalidArgument>
     <MissingOverrideAttribute>
       <code><![CDATA[public function execute(CapsuleInterface $capsule): void]]></code>
     </MissingOverrideAttribute>
     <MixedArgument>
       <code><![CDATA[$fk]]></code>
-      <code><![CDATA[$this->getOption('delete', ForeignKeyInterface::NO_ACTION)]]></code>
-      <code><![CDATA[$this->getOption('update', ForeignKeyInterface::NO_ACTION)]]></code>
     </MixedArgument>
     <MixedAssignment>
       <code><![CDATA[$fk]]></code>
+      <code><![CDATA[$rule]]></code>
     </MixedAssignment>
   </file>
   <file src="src/Operation/ForeignKey/Drop.php">
@@ -385,12 +347,6 @@
     <MissingOverrideAttribute>
       <code><![CDATA[public function execute(CapsuleInterface $capsule): void]]></code>
     </MissingOverrideAttribute>
-    <MixedAssignment>
-      <code><![CDATA[$database]]></code>
-    </MixedAssignment>
-    <UndefinedThisPropertyFetch>
-      <code><![CDATA[$this->database]]></code>
-    </UndefinedThisPropertyFetch>
   </file>
   <file src="src/Operation/Table/Drop.php">
     <ArgumentTypeCoercion>
@@ -399,12 +355,6 @@
     <MissingOverrideAttribute>
       <code><![CDATA[public function execute(CapsuleInterface $capsule): void]]></code>
     </MissingOverrideAttribute>
-    <MixedAssignment>
-      <code><![CDATA[$database]]></code>
-    </MixedAssignment>
-    <UndefinedThisPropertyFetch>
-      <code><![CDATA[$this->database]]></code>
-    </UndefinedThisPropertyFetch>
   </file>
   <file src="src/Operation/Table/PrimaryKeys.php">
     <ArgumentTypeCoercion>
@@ -413,12 +363,6 @@
     <MissingOverrideAttribute>
       <code><![CDATA[public function execute(CapsuleInterface $capsule): void]]></code>
     </MissingOverrideAttribute>
-    <MixedAssignment>
-      <code><![CDATA[$database]]></code>
-    </MixedAssignment>
-    <UndefinedThisPropertyFetch>
-      <code><![CDATA[$this->database]]></code>
-    </UndefinedThisPropertyFetch>
   </file>
   <file src="src/Operation/Table/Rename.php">
     <ArgumentTypeCoercion>
@@ -429,12 +373,6 @@
     <MissingOverrideAttribute>
       <code><![CDATA[public function execute(CapsuleInterface $capsule): void]]></code>
     </MissingOverrideAttribute>
-    <MixedAssignment>
-      <code><![CDATA[$database]]></code>
-    </MixedAssignment>
-    <UndefinedThisPropertyFetch>
-      <code><![CDATA[$this->database]]></code>
-    </UndefinedThisPropertyFetch>
   </file>
   <file src="src/Operation/Table/Update.php">
     <ArgumentTypeCoercion>
@@ -443,12 +381,6 @@
     <MissingOverrideAttribute>
       <code><![CDATA[public function execute(CapsuleInterface $capsule): void]]></code>
     </MissingOverrideAttribute>
-    <MixedAssignment>
-      <code><![CDATA[$database]]></code>
-    </MixedAssignment>
-    <UndefinedThisPropertyFetch>
-      <code><![CDATA[$this->database]]></code>
-    </UndefinedThisPropertyFetch>
   </file>
   <file src="src/Operation/Traits/OptionsTrait.php">
     <MixedArgument>
