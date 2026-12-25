@@ -37,7 +37,7 @@ final class Alter extends ForeignKey
 
         $outerSchema = $capsule->getSchema($this->foreignTable);
 
-        if ($this->foreignTable != $this->table && !$outerSchema->exists()) {
+        if ($this->foreignTable !== $this->table && !$outerSchema->exists()) {
             throw new ForeignKeyException(
                 "Unable to alter foreign key '{$schema->getName()}'.'{$this->columnNames()}', "
                 . "foreign table '{$this->foreignTable}' does not exists",
@@ -46,7 +46,7 @@ final class Alter extends ForeignKey
 
 
         foreach ($this->foreignKeys as $fk) {
-            if ($this->foreignTable != $this->table && !$outerSchema->hasColumn($fk)) {
+            if ($this->foreignTable !== $this->table && !$outerSchema->hasColumn($fk)) {
                 throw new ForeignKeyException(
                     "Unable to alter foreign key '{$schema->getName()}'.'{$this->columnNames()}',"
                     . " foreign column '{$this->foreignTable}'.'{$fk}' does not exists",
@@ -54,29 +54,33 @@ final class Alter extends ForeignKey
             }
         }
 
+        $onDelete = $this->rule('delete');
+        $onUpdate = $this->rule('update');
+
         $foreignKey = $schema->foreignKey($this->columns)->references(
             $this->foreignTable,
             $this->foreignKeys,
         );
 
-        /*
-         * We are allowing both formats "NO_ACTION" and "NO ACTION".
-         */
+        $foreignKey->onDelete($onDelete);
+        $foreignKey->onUpdate($onUpdate);
+    }
 
-        $foreignKey->onDelete(
-            \str_replace(
-                '_',
-                ' ',
-                $this->getOption('delete', ForeignKeyInterface::NO_ACTION),
-            ),
-        );
+    /**
+     * @return non-empty-string
+     */
+    private function rule(string $option): string
+    {
+        $rule = $this->getOption($option, ForeignKeyInterface::NO_ACTION);
+        // We are allowing both formats "NO_ACTION" and "NO ACTION".
+        $rule = \is_string($rule) ? \str_replace('_', ' ', $rule) : '';
+        if ($rule === '') {
+            throw new ForeignKeyException(
+                "Unable to alter foreign key '{$this->getTable()}'.({$this->columnNames()}), "
+                . "the {$option} rule must be a non-empty string",
+            );
+        }
 
-        $foreignKey->onUpdate(
-            \str_replace(
-                '_',
-                ' ',
-                $this->getOption('update', ForeignKeyInterface::NO_ACTION),
-            ),
-        );
+        return $rule;
     }
 }

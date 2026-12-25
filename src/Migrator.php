@@ -238,7 +238,7 @@ final class Migrator
     /**
      * Fetch migration information from database
      */
-    protected function fetchMigrationData(MigrationInterface $migration): ?array
+    protected function fetchMigrationData(MigrationInterface $migration): array
     {
         $migrationData = $this->migrationTable($migration->getDatabase())
             ->select('id', 'time_executed', 'created_at')

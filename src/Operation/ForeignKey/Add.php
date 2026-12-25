@@ -53,6 +53,9 @@ final class Add extends ForeignKey
             }
         }
 
+        $onDelete = $this->rule('delete');
+        $onUpdate = $this->rule('update');
+
         $foreignKey = $schema->foreignKey($this->columns, $this->getOption('indexCreate', true))->references(
             $this->foreignTable,
             $this->foreignKeys,
@@ -62,24 +65,25 @@ final class Add extends ForeignKey
             $foreignKey->setName($this->getOption('name'));
         }
 
-        /*
-         * We are allowing both formats "NO_ACTION" and "NO ACTION".
-         */
+        $foreignKey->onDelete($onDelete);
+        $foreignKey->onUpdate($onUpdate);
+    }
 
-        $foreignKey->onDelete(
-            \str_replace(
-                '_',
-                ' ',
-                $this->getOption('delete', ForeignKeyInterface::NO_ACTION),
-            ),
-        );
+    /**
+     * @return non-empty-string
+     */
+    private function rule(string $option): string
+    {
+        $rule = $this->getOption($option, ForeignKeyInterface::NO_ACTION);
+        // We are allowing both formats "NO_ACTION" and "NO ACTION".
+        $rule = \is_string($rule) ? \str_replace('_', ' ', $rule) : '';
+        if ($rule === '') {
+            throw new ForeignKeyException(
+                "Unable to add foreign key '{$this->getTable()}'.({$this->columnNames()}), "
+                . "the {$option} rule must be a non-empty string",
+            );
+        }
 
-        $foreignKey->onUpdate(
-            \str_replace(
-                '_',
-                ' ',
-                $this->getOption('update', ForeignKeyInterface::NO_ACTION),
-            ),
-        );
+        return $rule;
     }
 }
