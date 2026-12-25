@@ -300,7 +300,7 @@ final class BlueprintTest extends MigrationsTestCase
     }
 
     #[Test]
-    #[ExceptDriver(Driver::MySQL)]
+    #[ExceptDriver(Driver::MySQL, Driver::MariaDB)]
     public function testCreateForeignWithoutIndex(): void
     {
         $blueprint = new TableBlueprint(new Capsule($this->db), 'sample1');

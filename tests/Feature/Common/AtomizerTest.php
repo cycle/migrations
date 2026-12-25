@@ -460,7 +460,7 @@ final class AtomizerTest extends MigrationsTestCase
     }
 
     #[Test]
-    #[OnlyDriver(Driver::MySQL, Driver::SQLServer)]
+    #[OnlyDriver(Driver::MySQL, Driver::MariaDB, Driver::SQLServer)]
     public function testChangeBinaryColumnSize(): void
     {
         $this->migrator->configure();

@@ -31,6 +31,8 @@ composer test:mysql         # also test:postgres, test:sqlserver
 composer db:down
 ```
 
+MariaDB is opt-in: `composer db:up -- mariadb`, then `composer test:mariadb`.
+
 ## Help Needed In
 If you want to help but don't know where to start:
 
