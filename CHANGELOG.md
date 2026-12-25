@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.4.1](https://github.com/cycle/migrations/compare/v4.4.0...v4.4.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **Operation:** name the real database in table errors and validate foreign key rules ([#88](https://github.com/cycle/migrations/issues/88)) ([b5f5f41](https://github.com/cycle/migrations/commit/b5f5f41592ff294b9cd399a737160362b38d3cd9))
+
+
+### Dependencies
+
+* require cycle/testing ^1.0 ([f4e9b75](https://github.com/cycle/migrations/commit/f4e9b751558661465d56ecc6cd1460e4a6a2d5e2))
+
 ## [4.4.0](https://github.com/cycle/migrations/compare/v4.3.0...v4.4.0) (2026-11-21)
 
 
