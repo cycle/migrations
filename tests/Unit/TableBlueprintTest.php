@@ -106,6 +106,84 @@ final class TableBlueprintTest
         $this->blueprint('users')->renameColumn('name', 'email')->update();
     }
 
+    public function foreignKeyTakesActionsFromCanonicalOptions(): void
+    {
+        $this->blueprint('users')->addColumn('id', 'primary')->create();
+
+        $this->blueprint('posts')
+            ->addColumn('id', 'primary')
+            ->addColumn('user_id', 'integer')
+            ->addForeignKey(['user_id'], 'users', ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'SET NULL'])
+            ->create();
+
+        $foreignKey = $this->db->table('posts')->getSchema()->foreignKey(['user_id']);
+        Assert::same($foreignKey->getDeleteRule(), ForeignKeyInterface::CASCADE);
+        Assert::same($foreignKey->getUpdateRule(), 'SET NULL');
+    }
+
+    public function alteredForeignKeyTakesActionsFromCanonicalOptions(): void
+    {
+        $this->blueprint('users')->addColumn('id', 'primary')->create();
+        $this->blueprint('posts')
+            ->addColumn('id', 'primary')
+            ->addColumn('user_id', 'integer')
+            ->addForeignKey(['user_id'], 'users', ['id'])
+            ->create();
+
+        $this->blueprint('posts')
+            ->alterForeignKey(['user_id'], 'users', ['id'], ['onDelete' => 'CASCADE'])
+            ->update();
+
+        $foreignKey = $this->db->table('posts')->getSchema()->foreignKey(['user_id']);
+        Assert::same($foreignKey->getDeleteRule(), ForeignKeyInterface::CASCADE);
+    }
+
+    public function columnTakesSizeFromAliases(): void
+    {
+        $this->blueprint('users')
+            ->addColumn('id', 'primary')
+            ->addColumn('name', 'string', ['length' => 64])
+            ->addColumn('code', 'string', ['limit' => 8])
+            ->create();
+
+        $schema = $this->db->table('users')->getSchema();
+        Assert::same($schema->column('name')->getSize(), 64);
+        Assert::same($schema->column('code')->getSize(), 8);
+    }
+
+    public function columnTakesNullableFromCanonicalOption(): void
+    {
+        $this->blueprint('users')
+            ->addColumn('id', 'primary')
+            ->addColumn('name', 'string', ['null' => true])
+            ->create();
+
+        Assert::true($this->db->table('users')->getSchema()->column('name')->isNullable());
+    }
+
+    public function exactOptionWinsOverItsAlias(): void
+    {
+        $this->blueprint('users')
+            ->addColumn('id', 'primary')
+            ->addColumn('name', 'string', ['size' => 32, 'length' => 64])
+            ->create();
+
+        Assert::same($this->db->table('users')->getSchema()->column('name')->getSize(), 32);
+    }
+
+    public function exactAliasWinsOverItsOption(): void
+    {
+        $this->blueprint('users')->addColumn('id', 'primary')->create();
+
+        $this->blueprint('posts')
+            ->addColumn('id', 'primary')
+            ->addColumn('user_id', 'integer')
+            ->addForeignKey(['user_id'], 'users', ['id'], ['onDelete' => 'SET NULL', 'delete' => 'CASCADE'])
+            ->create();
+
+        Assert::same($this->db->table('posts')->getSchema()->foreignKey(['user_id'])->getDeleteRule(), 'CASCADE');
+    }
+
     public function capsuleRejectsNonOperations(): void
     {
         Expect::exception(CapsuleException::class)
