@@ -32,6 +32,7 @@ composer db:down
 ```
 
 MariaDB is opt-in: `composer db:up -- mariadb`, then `composer test:mariadb`.
+Oracle is opt-in the same way: `composer db:up -- oracle`, then `composer test:oracle`.
 
 ## Help Needed In
 If you want to help but don't know where to start:
