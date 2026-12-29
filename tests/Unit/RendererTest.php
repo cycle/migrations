@@ -150,6 +150,26 @@ final class RendererTest
         Assert::true($options['nullable']);
         Assert::null($options['defaultValue']);
     }
+
+    public function testColumnOptionsKeepAttributesAfterIgnoredOnes(): void
+    {
+        $column = self::column(
+            nullable: true,
+            default: null,
+            attributes: ['after' => '', 'first' => false, 'unsigned' => true],
+            type: 'integer',
+        );
+
+        $renderer = new Renderer();
+
+        $method = new \ReflectionMethod($renderer, 'columnOptions');
+        $method->setAccessible(true);
+
+        $options = $method->invoke($renderer, $column);
+
+        Assert::array($options)->doesNotHaveKeys('after')->doesNotHaveKeys('first')->hasKeys('unsigned');
+        Assert::true($options['unsigned']);
+    }
     private static function column(bool $nullable, mixed $default, array $attributes, string $type, array $enum = []): AbstractColumn
     {
         return new class ($nullable, $default, $attributes, $type, $enum) extends AbstractColumn {
