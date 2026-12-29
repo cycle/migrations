@@ -73,7 +73,7 @@ final class ComplexAtomizerTest extends MigrationsTestCase
 
         $fk = $this->schema('sample1')->foreignKey(['sample_id']);
         Assert::same($fk->getDeleteRule(), ForeignKeyInterface::CASCADE);
-        Assert::same($fk->getUpdateRule(), ForeignKeyInterface::CASCADE);
+        Assert::same($fk->getUpdateRule(), $this->driver->pick(oracle: ForeignKeyInterface::NO_ACTION, default: ForeignKeyInterface::CASCADE));
 
         $schema1 = $this->schema('sample1');
         $schema1->foreignKey(['sample_id'])->references('sample', ['id'])
@@ -93,7 +93,7 @@ final class ComplexAtomizerTest extends MigrationsTestCase
 
         $fk = $this->schema('sample1')->foreignKey(['sample_id']);
         Assert::same($fk->getDeleteRule(), ForeignKeyInterface::CASCADE);
-        Assert::same($fk->getUpdateRule(), ForeignKeyInterface::CASCADE);
+        Assert::same($fk->getUpdateRule(), $this->driver->pick(oracle: ForeignKeyInterface::NO_ACTION, default: ForeignKeyInterface::CASCADE));
 
         $this->migrator->rollback();
         Assert::false($this->db->hasTable('sample'));
