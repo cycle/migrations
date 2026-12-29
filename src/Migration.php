@@ -13,17 +13,23 @@ use Cycle\Migrations\Exception\MigrationException;
  */
 abstract class Migration implements MigrationInterface
 {
-    // Target migration database
+    /**
+     * Target migration database.
+     *
+     * @var string|null
+     */
     protected const DATABASE = null;
 
     private ?State $state = null;
     private ?CapsuleInterface $capsule = null;
 
+    #[\Override]
     public function getDatabase(): ?string
     {
         return static::DATABASE;
     }
 
+    #[\Override]
     public function withCapsule(CapsuleInterface $capsule): MigrationInterface
     {
         $migration = clone $this;
@@ -32,6 +38,7 @@ abstract class Migration implements MigrationInterface
         return $migration;
     }
 
+    #[\Override]
     public function withState(State $state): MigrationInterface
     {
         $migration = clone $this;
@@ -40,6 +47,7 @@ abstract class Migration implements MigrationInterface
         return $migration;
     }
 
+    #[\Override]
     public function getState(): State
     {
         if (empty($this->state)) {
@@ -63,6 +71,8 @@ abstract class Migration implements MigrationInterface
 
     /**
      * Get table schema builder (blueprint).
+     *
+     * @param non-empty-string $table
      */
     protected function table(string $table): TableBlueprint
     {

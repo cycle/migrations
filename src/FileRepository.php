@@ -19,11 +19,11 @@ use Spiral\Tokenizer\Reflection\ReflectionFile;
  * Stores migrations as files.
  *
  * @psalm-type TFileArray = array{
- *     filename: non-empty-string,
- *     class: class-string,
- *     created: DateTimeInterface|null,
+ *     filename: string,
+ *     class: string,
+ *     created: DateTimeInterface,
  *     chunk: string,
- *     name: non-empty-string
+ *     name: string
  * }
  */
 final class FileRepository implements RepositoryInterface
@@ -46,6 +46,7 @@ final class FileRepository implements RepositoryInterface
         $this->inflector = (new InflectorFactory())->build();
     }
 
+    #[\Override]
     public function getMigrations(): array
     {
         $timestamps = [];
@@ -55,6 +56,7 @@ final class FileRepository implements RepositoryInterface
         foreach ($this->getFilesIterator() as $f) {
             if (!\class_exists($f['class'], false)) {
                 //Attempting to load migration class (we can not relay on autoloading here)
+                /** @psalm-suppress UnresolvableInclude The migration files are found at runtime. */
                 require_once($f['filename']);
             }
 
@@ -71,6 +73,7 @@ final class FileRepository implements RepositoryInterface
         return $migrations;
     }
 
+    #[\Override]
     public function registerMigration(string $name, string $class, ?string $body = null): string
     {
         if (empty($body) && !\class_exists($class)) {
@@ -123,8 +126,7 @@ final class FileRepository implements RepositoryInterface
                 $this->config->getVendorDirectories(),
             ) as $directory
         ) {
-            $directory === '' and $directory = '.';
-            yield from $this->getFiles($directory);
+            yield from $this->getFiles($directory === '' ? '.' : $directory);
         }
     }
 

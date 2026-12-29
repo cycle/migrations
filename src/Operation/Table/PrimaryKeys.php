@@ -10,11 +10,16 @@ use Cycle\Migrations\Operation\AbstractOperation;
 
 final class PrimaryKeys extends AbstractOperation
 {
+    /**
+     * @param non-empty-string $table
+     * @param array<non-empty-string> $columns
+     */
     public function __construct(string $table, private array $columns)
     {
         parent::__construct($table);
     }
 
+    #[\Override]
     public function execute(CapsuleInterface $capsule): void
     {
         $schema = $capsule->getSchema($this->getTable());

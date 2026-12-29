@@ -8,7 +8,7 @@ use Cycle\Database\Schema\AbstractColumn;
 use Cycle\Database\Schema\AbstractForeignKey;
 use Cycle\Database\Schema\AbstractIndex;
 use Cycle\Database\Schema\AbstractTable;
-use Cycle\Database\Schema\Comparator;
+use Cycle\Database\Schema\ComparatorInterface;
 use Spiral\Reactor\Partial\Method;
 
 final class Renderer implements RendererInterface
@@ -20,6 +20,7 @@ final class Renderer implements RendererInterface
 
     public const ORIGINAL_STATE = 1;
 
+    #[\Override]
     public function createTable(Method $method, AbstractTable $table): void
     {
         $method->addBody('$this->table(?)', [$this->getTableName($table)]);
@@ -38,6 +39,7 @@ final class Renderer implements RendererInterface
         $method->addBody('->create();');
     }
 
+    #[\Override]
     public function updateTable(Method $method, AbstractTable $table): void
     {
         $method->addBody('$this->table(?)', [$this->getTableName($table)]);
@@ -55,6 +57,7 @@ final class Renderer implements RendererInterface
         $method->addBody('->update();');
     }
 
+    #[\Override]
     public function revertTable(Method $method, AbstractTable $table): void
     {
         //Get table blueprint
@@ -69,6 +72,7 @@ final class Renderer implements RendererInterface
         $method->addBody('->update();');
     }
 
+    #[\Override]
     public function dropTable(Method $method, AbstractTable $table): void
     {
         $method->addBody('$this->table(?)->drop();', [$this->getTableName($table)]);
@@ -99,7 +103,7 @@ final class Renderer implements RendererInterface
         }
     }
 
-    private function declareColumns(Method $method, Comparator $comparator): void
+    private function declareColumns(Method $method, ComparatorInterface $comparator): void
     {
         foreach ($comparator->addedColumns() as $column) {
             $method->addBody('->addColumn(?, ?, ?)', [
@@ -109,6 +113,7 @@ final class Renderer implements RendererInterface
             ]);
         }
 
+        /** @var array{AbstractColumn, AbstractColumn} $pair */
         foreach ($comparator->alteredColumns() as $pair) {
             $this->alterColumn(
                 $method,
@@ -122,14 +127,14 @@ final class Renderer implements RendererInterface
         }
     }
 
-    private function declareIndexes(Method $method, Comparator $comparator): void
+    private function declareIndexes(Method $method, ComparatorInterface $comparator): void
     {
         foreach ($comparator->addedIndexes() as $index) {
             $method->addBody('->addIndex(?, ?)', [$index->getColumns(), $this->indexOptions($index)]);
         }
 
+        /** @var array{AbstractIndex, AbstractIndex} $pair */
         foreach ($comparator->alteredIndexes() as $pair) {
-            /** @var AbstractIndex $index */
             $index = $pair[self::NEW_STATE];
             $method->addBody('->alterIndex(?, ?)', [$index->getColumns(), $this->indexOptions($index)]);
         }
@@ -142,7 +147,7 @@ final class Renderer implements RendererInterface
     /**
      * @param string $prefix Database isolation prefix
      */
-    private function declareForeignKeys(Method $method, Comparator $comparator, string $prefix = ''): void
+    private function declareForeignKeys(Method $method, ComparatorInterface $comparator, string $prefix = ''): void
     {
         foreach ($comparator->addedForeignKeys() as $key) {
             $method->addBody('->addForeignKey(?, ?, ?, ?)', [
@@ -153,8 +158,8 @@ final class Renderer implements RendererInterface
             ]);
         }
 
+        /** @var array{AbstractForeignKey, AbstractForeignKey} $pair */
         foreach ($comparator->alteredForeignKeys() as $pair) {
-            /** @var AbstractForeignKey $key */
             $key = $pair[self::NEW_STATE];
             $method->addBody('->alterForeignKey(?, ?, ?, ?)', [
                 $key->getColumns(),
@@ -169,7 +174,7 @@ final class Renderer implements RendererInterface
         }
     }
 
-    private function revertColumns(Method $method, Comparator $comparator): void
+    private function revertColumns(Method $method, ComparatorInterface $comparator): void
     {
         foreach ($comparator->droppedColumns() as $column) {
             $method->addBody('->addColumn(?, ?, ?)', [
@@ -179,6 +184,7 @@ final class Renderer implements RendererInterface
             ]);
         }
 
+        /** @var array{AbstractColumn, AbstractColumn} $pair */
         foreach ($comparator->alteredColumns() as $pair) {
             $this->alterColumn(
                 $method,
@@ -192,14 +198,14 @@ final class Renderer implements RendererInterface
         }
     }
 
-    private function revertIndexes(Method $method, Comparator $comparator): void
+    private function revertIndexes(Method $method, ComparatorInterface $comparator): void
     {
         foreach ($comparator->droppedIndexes() as $index) {
             $method->addBody('->addIndex(?, ?)', [$index->getColumns(), $this->indexOptions($index)]);
         }
 
+        /** @var array{AbstractIndex, AbstractIndex} $pair */
         foreach ($comparator->alteredIndexes() as $pair) {
-            /** @var AbstractIndex $index */
             $index = $pair[self::ORIGINAL_STATE];
             $method->addBody('->alterIndex(?, ?)', [$index->getColumns(), $this->indexOptions($index)]);
         }
@@ -212,7 +218,7 @@ final class Renderer implements RendererInterface
     /**
      * @param string $prefix Database isolation prefix.
      */
-    private function revertForeignKeys(Method $method, Comparator $comparator, string $prefix = ''): void
+    private function revertForeignKeys(Method $method, ComparatorInterface $comparator, string $prefix = ''): void
     {
         foreach ($comparator->droppedForeignKeys() as $key) {
             $method->addBody('->addForeignKey(?, ?, ?, ?)', [
@@ -223,8 +229,8 @@ final class Renderer implements RendererInterface
             ]);
         }
 
+        /** @var array{AbstractForeignKey, AbstractForeignKey} $pair */
         foreach ($comparator->alteredForeignKeys() as $pair) {
-            /** @var AbstractForeignKey $key */
             $key = $pair[self::ORIGINAL_STATE];
             $method->addBody('->alterForeignKey(?, ?, ?, ?)', [
                 $key->getColumns(),

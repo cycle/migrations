@@ -23,6 +23,11 @@ abstract class Column extends AbstractOperation
         'null' => ['nullable'],
     ];
 
+    /**
+     * @param non-empty-string $table
+     * @param non-empty-string $name
+     * @param non-empty-string $type
+     */
     public function __construct(
         string $table,
         protected string $name,

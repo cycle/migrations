@@ -13,6 +13,12 @@ final class Alter extends ForeignKey
 {
     use OptionsTrait;
 
+    /**
+     * @param non-empty-string $table
+     * @param array<non-empty-string> $columns
+     * @param non-empty-string $foreignTable
+     * @param array<non-empty-string> $foreignKeys
+     */
     public function __construct(
         string $table,
         array $columns,
@@ -24,6 +30,7 @@ final class Alter extends ForeignKey
         parent::__construct($table, $columns);
     }
 
+    #[\Override]
     public function execute(CapsuleInterface $capsule): void
     {
         $schema = $capsule->getSchema($this->getTable());

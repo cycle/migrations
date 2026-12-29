@@ -16,6 +16,10 @@ abstract class ForeignKey extends AbstractOperation
         'onUpdate' => ['update'],
     ];
 
+    /**
+     * @param non-empty-string $table
+     * @param array<non-empty-string> $columns
+     */
     public function __construct(string $table, protected array $columns)
     {
         parent::__construct($table);

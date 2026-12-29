@@ -11,6 +11,19 @@ final class MigrationConfig extends InjectableConfig
     public const CONFIG = 'migration';
 
     /**
+     * @var array{
+     *     directory?: string,
+     *     vendorDirectories?: string|array<string>,
+     *     table?: non-empty-string,
+     *     safe?: bool,
+     *     namespace?: string
+     * }
+     *
+     * @psalm-suppress NonInvariantDocblockPropertyType InjectableConfig types $config as a plain array.
+     */
+    protected array $config = [];
+
+    /**
      * Migrations directory.
      */
     public function getDirectory(): string
@@ -20,6 +33,8 @@ final class MigrationConfig extends InjectableConfig
 
     /**
      * Vendor migrations directories.
+     *
+     * @return array<string>
      */
     public function getVendorDirectories(): array
     {
@@ -28,6 +43,8 @@ final class MigrationConfig extends InjectableConfig
 
     /**
      * Table to store list of executed migrations.
+     *
+     * @return non-empty-string
      */
     public function getTable(): string
     {
