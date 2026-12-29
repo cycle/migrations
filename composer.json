@@ -2,7 +2,28 @@
     "name": "cycle/migrations",
     "type": "library",
     "description": "Database migrations, migration scaffolding",
+    "keywords": [
+        "cycle-orm",
+        "database",
+        "migrations",
+        "schema",
+        "dbal",
+        "scaffolding"
+    ],
+    "homepage": "https://cycle-orm.dev",
     "license": "MIT",
+    "support": {
+        "issues": "https://github.com/cycle/migrations/issues",
+        "chat": "https://discord.gg/spiralphp",
+        "source": "https://github.com/cycle/migrations",
+        "docs": "https://cycle-orm.dev/docs/database-migrations"
+    },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/cycle"
+        }
+    ],
     "require": {
         "php": ">=8.2",
         "cycle/database": "^2.25",

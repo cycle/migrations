@@ -7,7 +7,7 @@ Please make sure that the following requirements are satisfied before submitting
 * `declare(strict_types=1);` is mandatory
 * Your code must include tests
 
-> Use our discord server to check for the advice or suggestion https://discord.gg/FZ9BCWg
+> Use our discord server to check for the advice or suggestion https://discord.gg/spiralphp
 
 ## Testing
 Tests run on [Testo](https://github.com/php-testo/testo) through the `cycle/testing` harness: `tests/Unit` needs no
