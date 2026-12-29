@@ -382,28 +382,6 @@
       <code><![CDATA[public function execute(CapsuleInterface $capsule): void]]></code>
     </MissingOverrideAttribute>
   </file>
-  <file src="src/Operation/Traits/OptionsTrait.php">
-    <MixedArgument>
-      <code><![CDATA[$aliases]]></code>
-      <code><![CDATA[$aliases]]></code>
-      <code><![CDATA[$source]]></code>
-      <code><![CDATA[$source]]></code>
-    </MixedArgument>
-    <MixedArgumentTypeCoercion>
-      <code><![CDATA[$source]]></code>
-      <code><![CDATA[$source]]></code>
-      <code><![CDATA[$source]]></code>
-    </MixedArgumentTypeCoercion>
-    <MixedAssignment>
-      <code><![CDATA[$aliases]]></code>
-      <code><![CDATA[$aliases]]></code>
-      <code><![CDATA[$source]]></code>
-      <code><![CDATA[$source]]></code>
-    </MixedAssignment>
-    <UnusedVariable>
-      <code><![CDATA[$source]]></code>
-    </UnusedVariable>
-  </file>
   <file src="src/TableBlueprint.php">
     <ArgumentTypeCoercion>
       <code><![CDATA[$this->table]]></code>

@@ -8,6 +8,8 @@ use Cycle\Migrations\Operation\AbstractOperation;
 
 abstract class Index extends AbstractOperation
 {
+    protected array $aliases = [];
+
     public function __construct(string $table, protected array $columns)
     {
         parent::__construct($table);

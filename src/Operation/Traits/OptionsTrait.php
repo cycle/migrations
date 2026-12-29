@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cycle\Migrations\Operation\Traits;
 
 /**
- * Consumer must define property "aliases".
+ * Consumer must define property "aliases": option name => list of its alias names.
  */
 trait OptionsTrait
 {
@@ -13,43 +13,40 @@ trait OptionsTrait
 
     protected function hasOption(string $name): bool
     {
-        if (\array_key_exists($name, $this->options)) {
-            return true;
-        }
-
-        if (!isset($this->aliases[$name])) {
-            return false;
-        }
-
-        foreach ($this->aliases as $source => $aliases) {
-            if (\in_array($name, $aliases, true)) {
-                return true;
-            }
-        }
-
-        return false;
+        return $this->optionKey($name) !== null;
     }
 
     protected function getOption(string $name, mixed $default = null): mixed
     {
-        if (!$this->hasOption($name)) {
-            return $default;
-        }
+        $key = $this->optionKey($name);
 
+        return $key === null ? $default : $this->options[$key];
+    }
+
+    /**
+     * The key the option is given under: the name itself, else the option name or any of its aliases.
+     */
+    private function optionKey(string $name): ?string
+    {
         if (\array_key_exists($name, $this->options)) {
-            return $this->options[$name];
+            return $name;
         }
 
-        if (!isset($this->aliases[$name])) {
-            return $default;
-        }
+        /** @var array<string, list<string>> $aliases */
+        $aliases = $this->aliases;
+        foreach ($aliases as $option => $names) {
+            $group = [$option, ...$names];
+            if (!\in_array($name, $group, true)) {
+                continue;
+            }
 
-        foreach ($this->aliases as $source => $aliases) {
-            if (\in_array($name, $aliases, true)) {
-                return $this->getOption($source);
+            foreach ($group as $key) {
+                if (\array_key_exists($key, $this->options)) {
+                    return $key;
+                }
             }
         }
 
-        return false;
+        return null;
     }
 }
