@@ -12,12 +12,17 @@ final class Add extends Index
 {
     use OptionsTrait;
 
+    /**
+     * @param non-empty-string $table
+     * @param array<non-empty-string> $columns
+     */
     public function __construct(string $table, array $columns, array $options = [])
     {
         $this->options = $options;
         parent::__construct($table, $columns);
     }
 
+    #[\Override]
     public function execute(CapsuleInterface $capsule): void
     {
         $schema = $capsule->getSchema($this->getTable());

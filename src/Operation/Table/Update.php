@@ -11,6 +11,7 @@ use Cycle\Migrations\Operation\AbstractOperation;
 
 final class Update extends AbstractOperation
 {
+    #[\Override]
     public function execute(CapsuleInterface $capsule): void
     {
         $schema = $capsule->getSchema($this->getTable());

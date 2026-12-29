@@ -24,6 +24,7 @@ final class TableSorter
             $reflector->addTable($table);
         }
 
+        /** @var list<AbstractTable> $sorted */
         $sorted = $reflector->sortedTables();
         if ($reverse) {
             return \array_reverse($sorted);

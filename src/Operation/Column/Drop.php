@@ -10,11 +10,16 @@ use Cycle\Migrations\Operation\AbstractOperation;
 
 final class Drop extends AbstractOperation
 {
+    /**
+     * @param non-empty-string $table
+     * @param non-empty-string $name
+     */
     public function __construct(string $table, private string $name)
     {
         parent::__construct($table);
     }
 
+    #[\Override]
     public function execute(CapsuleInterface $capsule): void
     {
         $schema = $capsule->getSchema($this->getTable());

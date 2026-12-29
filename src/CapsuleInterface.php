@@ -16,6 +16,9 @@ interface CapsuleInterface
 {
     public function getDatabase(): DatabaseInterface;
 
+    /**
+     * @param non-empty-string $table
+     */
     public function getTable(string $table): TableInterface;
 
     /**

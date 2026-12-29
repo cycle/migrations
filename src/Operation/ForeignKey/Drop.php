@@ -9,6 +9,7 @@ use Cycle\Migrations\Exception\Operation\ForeignKeyException;
 
 final class Drop extends ForeignKey
 {
+    #[\Override]
     public function execute(CapsuleInterface $capsule): void
     {
         $schema = $capsule->getSchema($this->getTable());

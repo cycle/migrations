@@ -9,6 +9,7 @@ use Cycle\Migrations\Exception\Operation\ColumnException;
 
 final class Alter extends Column
 {
+    #[\Override]
     public function execute(CapsuleInterface $capsule): void
     {
         $schema = $capsule->getSchema($this->getTable());

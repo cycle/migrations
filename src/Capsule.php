@@ -19,16 +19,22 @@ final class Capsule implements CapsuleInterface
 
     public function __construct(private DatabaseInterface $database) {}
 
+    #[\Override]
     public function getDatabase(): DatabaseInterface
     {
         return $this->database;
     }
 
+    /**
+     * @param non-empty-string $table
+     */
+    #[\Override]
     public function getTable(string $table): TableInterface
     {
         return $this->database->table($table);
     }
 
+    #[\Override]
     public function getSchema(string $table): AbstractTable
     {
         if (!isset($this->schemas[$table])) {
@@ -40,10 +46,9 @@ final class Capsule implements CapsuleInterface
     }
 
     /**
-     *
-     *
      * @throws \Throwable
      */
+    #[\Override]
     public function execute(array $operations): void
     {
         foreach ($operations as $operation) {

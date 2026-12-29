@@ -9,6 +9,7 @@ use Cycle\Migrations\Exception\Operation\IndexException;
 
 final class Drop extends Index
 {
+    #[\Override]
     public function execute(CapsuleInterface $capsule): void
     {
         $schema = $capsule->getSchema($this->getTable());

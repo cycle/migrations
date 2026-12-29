@@ -158,7 +158,6 @@ final class Migrator
             throw new MigrationException('Unable to run migration, Migrator not configured');
         }
 
-        /** @var MigrationInterface $migration */
         foreach (\array_reverse($this->getMigrations()) as $migration) {
             if ($migration->getState()->getStatus() !== State::STATUS_EXECUTED) {
                 continue;

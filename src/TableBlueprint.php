@@ -14,8 +14,13 @@ use Cycle\Migrations\Exception\BlueprintException;
 final class TableBlueprint
 {
     private bool $executed = false;
+
+    /** @var list<OperationInterface> */
     private array $operations = [];
 
+    /**
+     * @param non-empty-string $table
+     */
     public function __construct(private CapsuleInterface $capsule, private string $table) {}
 
     /**
@@ -32,6 +37,9 @@ final class TableBlueprint
      * $table->addColumn('status', 'enum', [
      *      'values' => ['active', 'disabled']
      * ]);
+     *
+     * @param non-empty-string $name
+     * @param non-empty-string $type
      */
     public function addColumn(string $name, string $type, array $options = []): self
     {
@@ -43,6 +51,9 @@ final class TableBlueprint
     /**
      * Example:
      * $table->alterColumn('name', 'string', ['length' => 128]);
+     *
+     * @param non-empty-string $name
+     * @param non-empty-string $type
      */
     public function alterColumn(string $name, string $type, array $options = []): self
     {
@@ -54,6 +65,9 @@ final class TableBlueprint
     /**
      * Example:
      * $table->renameColumn('column', 'new_name');
+     *
+     * @param non-empty-string $name
+     * @param non-empty-string $newName
      */
     public function renameColumn(string $name, string $newName): self
     {
@@ -65,6 +79,8 @@ final class TableBlueprint
     /**
      * Example:
      * $table->dropColumn('email');
+     *
+     * @param non-empty-string $name
      */
     public function dropColumn(string $name): self
     {
@@ -76,6 +92,8 @@ final class TableBlueprint
     /**
      * Example:
      * $table->addIndex(['email'], ['unique' => true]);
+     *
+     * @param array<non-empty-string> $columns
      */
     public function addIndex(array $columns, array $options = []): self
     {
@@ -87,6 +105,8 @@ final class TableBlueprint
     /**
      * Example:
      * $table->alterIndex(['email'], ['unique' => false]);
+     *
+     * @param array<non-empty-string> $columns
      */
     public function alterIndex(array $columns, array $options): self
     {
@@ -98,6 +118,8 @@ final class TableBlueprint
     /**
      * Example:
      * $table->dropIndex(['email']);
+     *
+     * @param array<non-empty-string> $columns
      */
     public function dropIndex(array $columns): self
     {
@@ -110,7 +132,9 @@ final class TableBlueprint
      * Example:
      * $table->addForeignKey(['user_id'], 'users', ['id'], ['delete' => 'CASCADE']);
      *
-     * @param string $foreignTable Database isolation prefix will be automatically added.
+     * @param array<non-empty-string> $columns
+     * @param non-empty-string $foreignTable Database isolation prefix will be automatically added.
+     * @param array<non-empty-string> $foreignKeys
      */
     public function addForeignKey(
         array $columns,
@@ -132,6 +156,10 @@ final class TableBlueprint
     /**
      * Example:
      * $table->alterForeignKey(['user_id'], 'users', ['id'], ['delete' => 'NO ACTION']);
+     *
+     * @param array<non-empty-string> $columns
+     * @param non-empty-string $foreignTable
+     * @param array<non-empty-string> $foreignKeys
      */
     public function alterForeignKey(
         array $columns,
@@ -153,6 +181,8 @@ final class TableBlueprint
     /**
      * Example:
      * $table->dropForeignKey(['user_id']);
+     *
+     * @param array<non-empty-string> $columns
      */
     public function dropForeignKey(array $columns): self
     {
@@ -163,6 +193,8 @@ final class TableBlueprint
 
     /**
      * Set table primary keys index. Attention, you can only call it when table being created.
+     *
+     * @param array<non-empty-string> $keys
      */
     public function setPrimaryKeys(array $keys): self
     {
@@ -209,6 +241,8 @@ final class TableBlueprint
 
     /**
      * Rename table. Must be last operation in the sequence.
+     *
+     * @param non-empty-string $newName
      */
     public function rename(string $newName): void
     {
