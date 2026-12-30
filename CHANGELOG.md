@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.4.2](https://github.com/cycle/migrations/compare/v4.4.1...v4.4.2) (2026-12-30)
+
+
+### Code Refactoring
+
+* move to Psalm 7.58 and type the names that reach the schema ([#93](https://github.com/cycle/migrations/issues/93)) ([8de35cb](https://github.com/cycle/migrations/commit/8de35cb42696665ccd5446d270e11bf01c187de6))
+
 ## [4.4.1](https://github.com/cycle/migrations/compare/v4.4.0...v4.4.1) (2026-12-25)
 
 
