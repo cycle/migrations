@@ -279,6 +279,8 @@ final class BlueprintTest extends MigrationsTestCase
     }
 
     #[Test]
+    // Firebird has no statement that renames a table.
+    #[ExceptDriver(Driver::Firebird)]
     public function testRenameTable(): void
     {
         $blueprint = new TableBlueprint(new Capsule($this->db), 'sample');
